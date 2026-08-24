@@ -1,3 +1,20 @@
+// {
+//     "java.configuration.updateBuildConfiguration": "interactive"
+// }
+
 {
-    "java.configuration.updateBuildConfiguration": "interactive"
+  "github.copilot.enable": {
+    "*": true,
+    "plaintext": false,
+    "markdown": true,
+    "scminput": false,
+    "java": true
+  },
+  "editor.inlineSuggest.enabled": true,
+  "editor.inlineSuggest.suppressSuggestions": false,
+  "editor.quickSuggestions": {
+    "comments": "on",
+    "strings": "on",
+    "other": "on"
+  }
 }
