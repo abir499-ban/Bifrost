@@ -1,4 +1,4 @@
-package com.BifrostClient;
+package com.bifrostclient;
 
 public class BifrostClient {
     
