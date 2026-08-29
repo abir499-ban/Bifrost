@@ -2,6 +2,8 @@ package com.bifrost.store;
 
 import java.util.*;
 
+import com.bifrost.store.proxy.KVStoreProxy;
+
 public class HashMapKVStore implements KVStore{
     private final Map<String, String> store = new HashMap<>();
 
@@ -11,8 +13,9 @@ public class HashMapKVStore implements KVStore{
     }
 
     @Override
-    public String get(String key){
-        return store.get(key);
+    public Optional<String> get(String key){
+        String value = store.get(key);
+        return KVStoreProxy.nullGuard(value);
     }
     
     @Override
