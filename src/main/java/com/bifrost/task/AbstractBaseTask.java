@@ -14,7 +14,7 @@ interface BaseTask<T>{
 public abstract class AbstractBaseTask<T> implements BaseTask<T> {
     protected final Connection connection;
     protected final KVStore store;
-    protected static String executedAt;
+    protected  String executedAt;
     
     public AbstractBaseTask(Connection connection , KVStore store) {
         this.connection = connection;
