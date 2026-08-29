@@ -10,4 +10,11 @@ public class Request {
         this.command = command;
         this.args = args;
     }
+
+    public static boolean isValidRequest(Request req){
+        if(req == null || req.command == null || req.args == null){
+            return false;
+        }
+        return true;
+    }
 }

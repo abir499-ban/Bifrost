@@ -8,6 +8,6 @@ public interface Connection{
     InputStream ipStream() throws IOException;
     OutputStream opStream() throws IOException;
     void closeConnection();
-    void cleanup();
     boolean isClosed();
+    void write(String data) throws IOException;
 }
