@@ -6,6 +6,7 @@ import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.ThreadPoolExecutor.CallerRunsPolicy;
+import com.bifrost.config.MasterConfigs;
 
 class ExecutorCreator{
     private int corePoolSize;
@@ -48,13 +49,14 @@ class ExecutorCreator{
 public class Executor {
     private final HashMap<ExecutorPoolTypes , ExecutorCreator> executorPoolRegistry;
 
-    Executor(){
+    public Executor(){
         executorPoolRegistry = new HashMap<>();
+        createBaseExecutor();
     }
 
 
     public void createBaseExecutor(){
-        ExecutorCreator baseExecutor = new ExecutorCreator(10, 20, 60, 100);
+        ExecutorCreator baseExecutor = new ExecutorCreator(MasterConfigs.CORE_THREADS, MasterConfigs.MAX_THREADS, MasterConfigs.KEEP_ALIVE_SECONDS, MasterConfigs.QUEUE_CAPACITY);
         this.executorPoolRegistry.put(ExecutorPoolTypes.BaseExecutorPool, baseExecutor);
     }
 

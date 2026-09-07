@@ -2,7 +2,7 @@ package com.bifrost.network;
 
 public abstract class Server {
     protected final int port;
-    protected volatile boolean isRunning;
+    public volatile boolean isRunning;
 
     public Server(int port) {
         this.port = port;
