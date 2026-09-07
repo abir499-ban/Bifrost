@@ -10,9 +10,8 @@ public abstract class Server {
     
     public void startServer(){
         isRunning = true;
-        acceptConnection();
-
     }
+
     public void forceStopServer(){
         isRunning = false;
     }
