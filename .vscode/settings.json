@@ -16,5 +16,6 @@
     "comments": "on",
     "strings": "on",
     "other": "on"
-  }
+  },
+  "java.configuration.updateBuildConfiguration": "interactive"
 }

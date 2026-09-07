@@ -49,6 +49,7 @@ public class TCPServer extends Server {
                 Socket clientSocket = serverSocket.accept();
                 TCPConnection conn = new TCPConnection(clientSocket);
                 clientCounter.incrementAndGet();
+                System.out.println("[TCPServer] Accepted connection from " + clientSocket.getInetAddress().getHostAddress() + ":" + clientSocket.getPort());
                 ClientHandler clientWorker = new ClientHandler(conn, store, protocol, clientCounter.get());
                 pool.submit(clientWorker);
             } catch (IOException e) {
