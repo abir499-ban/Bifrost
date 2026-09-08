@@ -83,4 +83,39 @@ public class IOPipeTest {
 
         assertEquals(expectedSerializedResponse, actualSerializedResponse);
     }
+
+    @Test 
+    void testSpaceInCommand() throws Exception{
+        String rawBytes = "PUT name John Doe\n";
+        Request expectedRequest = new Request(Command.PUT, List.of("name", "John"));
+
+        Connection conn = new testConnection(rawBytes);
+        Request actualRequest = testPipe.parse(conn);
+
+        assertEquals(expectedRequest.command, actualRequest.command);
+        assertEquals(expectedRequest.args, actualRequest.args);
+    }
+
+    @Test 
+    void testEmptyRequest() throws Exception{
+        String rawBytes = "\n";
+
+        Connection conn = new testConnection(rawBytes);
+
+        Request actualRequest = testPipe.parse(conn);
+
+        assertNull(actualRequest);
+    }
+
+    @Test 
+    void testCommandWithNoArgs() throws Exception{
+        String rawBytes = "GET\n";
+
+        Connection conn = new testConnection(rawBytes);
+        Request actualRequest = testPipe.parse(conn);
+
+        assertNull(actualRequest);
+        
+
+    }
 }
