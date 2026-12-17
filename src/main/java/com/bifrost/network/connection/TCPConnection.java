@@ -49,7 +49,7 @@ public class TCPConnection implements Connection {
         return this.socket.isClosed();
     }
 
-    public void writeToSocket(String data) {
+    private void writeToSocket(String data) {
         try {
             writer.println(data);
             writer.flush();
