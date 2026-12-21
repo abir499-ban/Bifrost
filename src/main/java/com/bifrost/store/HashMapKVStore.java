@@ -14,8 +14,9 @@ public class HashMapKVStore implements KVStore{
 
     @Override
     public Optional<String> get(String key){
-        String value = store.get(key);
-        return KVStoreProxy.nullGuard(value);
+        // String value = store.get(key);
+        // return KVStoreProxy.nullGuard(value);
+        return Optional.ofNullable(store.get(key));
     }
     
     @Override

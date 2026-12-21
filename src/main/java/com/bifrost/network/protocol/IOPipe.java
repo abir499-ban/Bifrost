@@ -70,7 +70,7 @@ public class IOPipe implements Protocol {
                 throw new IOException("Client disConnected");
             }
             return buildRequest(requestLine);
-        } catch (Exception e) {
+        } catch (IOException e) {
             System.out.println("Error parsing request: " + e.getMessage());
             throw e;
         }
