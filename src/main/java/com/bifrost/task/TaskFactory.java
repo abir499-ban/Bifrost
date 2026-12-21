@@ -6,13 +6,12 @@ import java.time.Instant;
 import com.bifrost.dto.Command;
 import com.bifrost.dto.Request;
 import com.bifrost.dto.Response;
-import com.bifrost.network.connection.Connection;
 import com.bifrost.store.KVStore;
 
 class GetTask extends AbstractBaseTask{
     private final String key;
-    public GetTask(Connection connection , KVStore store, String key){
-        super(connection, store);
+    public GetTask(KVStore store, String key){
+        super(store);
         this.key = key;
     }
 
@@ -41,8 +40,8 @@ class PutTask extends AbstractBaseTask{
     private final String key;
     private final String value;
 
-    public PutTask(Connection connection , KVStore store, String key, String value){
-        super(connection, store);
+    public PutTask(KVStore store, String key, String value){
+        super(store);
         this.key = key;
         this.value = value;
     }
@@ -71,8 +70,8 @@ class PutTask extends AbstractBaseTask{
 class DeleteTask extends AbstractBaseTask{
     private final String key;
 
-    public DeleteTask(Connection connection , KVStore store, String key){
-        super(connection, store);
+    public DeleteTask(KVStore store, String key){
+        super(store);
         this.key = key;
     }
 
@@ -96,14 +95,14 @@ class DeleteTask extends AbstractBaseTask{
 }
 
 public class TaskFactory {
-    public static AbstractBaseTask createTask(Request req, Connection connection , KVStore store){
+    public static AbstractBaseTask createTask(Request req,KVStore store){
         switch(req.command){
             case Command.GET:
-                return  new GetTask(connection, store , req.args.get(0));
+                return  new GetTask(store , req.args.get(0));
             case Command.PUT:
-                return new PutTask(connection, store, req.args.get(0), req.args.get(1));
+                return new PutTask(store, req.args.get(0), req.args.get(1));
             case Command.DELETE:
-                return new DeleteTask(connection, store, req.args.get(0));
+                return new DeleteTask(store, req.args.get(0));
             default:
                 throw new IllegalArgumentException("Unknown command: " + req.command);
         }

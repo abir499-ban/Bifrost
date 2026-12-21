@@ -27,7 +27,7 @@ public class ClientHandler implements Runnable {
                 return Response.BadResponse("Invalid request");
             }
 
-            AbstractBaseTask task = TaskFactory.createTask(req, connection, store);
+            AbstractBaseTask task = TaskFactory.createTask(req, store);
             Response res = task.execute();
             return res;
 
