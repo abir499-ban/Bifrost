@@ -18,6 +18,10 @@ public class CLI {
 
         while(isRunning){
             System.out.print(cliPrefix+"> ");
+            if(!sc.hasNextLine()){
+                isRunning = false;
+                break;
+            }
             String text = sc.nextLine();
             if(text.strip().equalsIgnoreCase("EXIT")){
                 isRunning = false;
