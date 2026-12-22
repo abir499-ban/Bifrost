@@ -18,12 +18,14 @@ public class TCPClient implements RequestClient {
             this.socket = new Socket(host, port);
         } catch (Exception e) {
             // TODO: handle exception
+            closeSocket();
             throw new IOException("Failed to connect to server at " + host + ":" + port, e);
         }
 
         try {
             initializeStreams();
         } catch (Exception e) {
+            closeSocket();
             throw new IOException("Failed to initialize streams for socket connection", e);
         }
     }
@@ -63,5 +65,9 @@ public class TCPClient implements RequestClient {
         writer.close();
         reader.close();
         socket.close();
+    }
+
+    private void closeSocket() throws IOException{
+        if(socket != null && !socket.isClosed()) socket.close();
     }
 }
