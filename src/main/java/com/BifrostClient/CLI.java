@@ -18,6 +18,7 @@ public class CLI {
 
         while(isRunning){
             System.out.print(cliPrefix+"> ");
+            System.out.flush();
             if(!sc.hasNextLine()){
                 isRunning = false;
                 break;
